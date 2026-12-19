@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srpski Lab — Gramatika &amp; Pravopis</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" aria-label="Hauptnavigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">С</div>
+        <div class="brand-text">
+          <div class="brand-title" id="brand-title">Srpski Lab</div>
+          <div class="brand-sub" id="brand-sub">Ekavica · C1–C2</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="toggle-group">
+          <span class="toggle-label" id="label-script">Schrift</span>
+          <div class="segmented" role="group" aria-label="Schrift">
+            <button type="button" class="seg-btn" data-set-script="lat">Lat</button>
+            <button type="button" class="seg-btn" data-set-script="cyr">Ћир</button>
+          </div>
+        </div>
+        <div class="toggle-group">
+          <span class="toggle-label" id="label-lang">Sprache</span>
+          <div class="segmented" role="group" aria-label="Sprache">
+            <button type="button" class="seg-btn" data-set-lang="de">DE</button>
+            <button type="button" class="seg-btn" data-set-lang="sr">SR</button>
+          </div>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Theme wechseln">
+          <span id="theme-icon">◐</span>
+          <span id="theme-label">Dunkel</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <!-- Mobile Top Bar -->
+      <header class="topbar">
+        <div class="topbar-brand">
+          <span class="brand-mark sm" aria-hidden="true">С</span>
+          <span class="topbar-title" id="topbar-title">Srpski Lab</span>
+        </div>
+        <div class="topbar-controls">
+          <button type="button" class="chip-toggle" id="mobile-script-toggle" title="Schrift umschalten">Lat / Ћир</button>
+          <button type="button" class="chip-toggle" id="mobile-lang-toggle" title="Sprache umschalten">DE / SR</button>
+          <button type="button" class="chip-toggle icon-only" id="mobile-theme-toggle" title="Design wechseln">◐</button>
+        </div>
+      </header>
+
+      <main class="main-content" id="app-root" tabindex="-1">
+        <!-- Rendered by js/app.js -->
+      </main>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile Navigation"></nav>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Ordered classic scripts so it works both via file:// and http:// -->
+  <script src="js/utils.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data/padezi.js"></script>
+  <script src="js/data/pravopis.js"></script>
+  <script src="js/data/glasovne.js"></script>
+  <script src="js/data/glagoli.js"></script>
+  <script src="js/data/diagnostic.js"></script>
+  <script src="js/data/reference.js"></script>
+  <script src="js/data/registry.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
