@@ -16,7 +16,16 @@
     shuffle,
   } = ns.utils;
 
-  const { modules, allExercises, moduleById, getDiagnosticExercises, getTotalLessons } = ns.registry;
+  const {
+    modules,
+    allExercises,
+    moduleById,
+    exerciseById,
+    getLessonExercises,
+    getLessonGroups,
+    getDiagnosticExercises,
+    getTotalLessons,
+  } = ns.registry;
 
   const state = loadState();
 
@@ -27,6 +36,7 @@
     moduleTab: 'theory',  // 'theory' | 'practice'
     lessonId: null,
     quiz: null,           // active quiz session object
+    miniAnswers: {},      // { [exId]: { answered, correct, selectedIndex, inputVal, inputError } }
   };
 
   // --- Helpers ---
@@ -55,7 +65,8 @@
       ? renderSrMarkup(raw, script())
       : renderInlineSr(raw, script());
 
-    // Bold **...** and italic *...*
+    // Bold **...**, italic *...*, and inline `...` Serbian letter/preposition lists
+    html = html.replace(/`([^`]+)`/g, (_, inner) => `<span class="sr-inline">${fmtSr(inner, script())}</span>`);
     html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
     return html;
@@ -293,7 +304,7 @@
               <div class="progress-fill ${barClass}" style="width: ${pct}%"></div>
             </div>
             <div class="module-meta">
-              <span>${ms.doneLessons}/${ms.totalLessons} ${escapeHtml(tr('lessonsUnit'))}</span>
+              <span>${getLessonGroups(m).length} ${escapeHtml(tr('sectionsUnit'))} · ${ms.doneLessons}/${ms.totalLessons} ${escapeHtml(tr('stepsUnit'))}</span>
               <span>${ms.attemptedCount}/${ms.totalEx} ${escapeHtml(tr('exercisesUnit'))}</span>
             </div>
           </div>
@@ -422,6 +433,106 @@
     }
   }
 
+  function renderMiniCheckSection(mod, lesson, nextLesson) {
+    const miniExs = getLessonExercises(mod, lesson);
+    if (!miniExs.length) return '';
+
+    let answeredCount = 0;
+    let correctCount = 0;
+    const cardsHtml = miniExs.map((ex, i) => {
+      const ma = ui.miniAnswers[ex.id] || null;
+      const isDone = !!(ma && ma.answered);
+      if (isDone) {
+        answeredCount += 1;
+        if (ma.correct) correctCount += 1;
+      }
+      const cardCls = isDone ? (ma.correct ? 'is-correct' : 'is-wrong') : '';
+      const levelClass = ex.level === 'C2' ? 'level-c2' : 'level-c1';
+
+      let body = '';
+      if (ex.type === 'mc') {
+        body = `<div class="mini-options">${ex.options.map((opt, idx) => {
+          let cls = '';
+          if (isDone) {
+            if (idx === ex.answerIndex) cls = ma.selectedIndex === idx ? 'selected-correct' : 'reveal-correct';
+            else if (idx === ma.selectedIndex) cls = 'selected-wrong';
+          }
+          return `
+            <button type="button" class="option-btn ${cls}" data-action="mini-opt" data-ex-id="${ex.id}" data-lesson-id="${lesson.id}" data-opt="${idx}" ${isDone ? 'disabled' : ''}>
+              <span class="option-key">${idx + 1}</span>
+              <span>${srText(opt)}</span>
+            </button>
+          `;
+        }).join('')}</div>`;
+      } else {
+        const dias = script() === 'cyr'
+          ? ['ч', 'ћ', 'џ', 'ђ', 'ш', 'ж']
+          : ['č', 'ć', 'dž', 'đ', 'š', 'ž'];
+        const inputId = `mini-input-${ex.id}`;
+        body = `
+          <form class="mini-input-form" data-ex-id="${ex.id}" data-lesson-id="${lesson.id}" autocomplete="off">
+            <div class="input-row">
+              <input type="text" id="${inputId}" class="text-input" placeholder="${escapeHtml(tr('inputPlaceholder'))}" value="${escapeHtml((ma && ma.inputVal) || '')}" ${isDone ? 'disabled' : ''} />
+              ${!isDone ? `<button type="submit" class="btn btn-primary btn-sm">${escapeHtml(tr('checkMiniBtn'))}</button>` : ''}
+            </div>
+            ${!isDone ? `<div class="diacritic-bar">${dias.map((ch) => `<button type="button" class="dia-btn" data-insert-target="${inputId}" data-insert="${ch}">${ch}</button>`).join('')}</div>` : ''}
+            ${ma && ma.inputError ? `<div style="color:var(--err);font-size:13px;margin-top:6px;">${escapeHtml(ma.inputError)}</div>` : ''}
+          </form>
+        `;
+      }
+
+      let feedback = '';
+      if (isDone) {
+        const correctDisplay = ex.type === 'mc' ? ex.options[ex.answerIndex] : ex.displayAnswer;
+        feedback = `
+          <div class="feedback-box ${ma.correct ? 'correct' : 'wrong'}" style="margin-top:12px;">
+            <div class="feedback-head">${ma.correct ? '✓ ' + escapeHtml(tr('whyCorrectHead')) : '✗ ' + escapeHtml(tr('wrongHead'))}</div>
+            ${!ma.correct ? `<div class="feedback-answer">${escapeHtml(tr('correctAnswerWas'))} ${srText(correctDisplay)}</div>` : ''}
+            <div>${rich(ex.explanation)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="mini-card ${cardCls}">
+          <div class="mini-q-top">
+            <span class="mini-q-num">${escapeHtml(tr('questionOf', { cur: i + 1, total: miniExs.length }))}</span>
+            <span class="pill ${levelClass}">${escapeHtml(ex.level)}</span>
+          </div>
+          <p class="mini-prompt">${rich(ex.prompt)}</p>
+          ${ex.sentence ? `<div class="mini-sentence">${srText(ex.sentence)}</div>` : ''}
+          ${body}
+          ${feedback}
+        </div>
+      `;
+    }).join('');
+
+    const showReset = answeredCount > 0;
+    const allCorrect = answeredCount === miniExs.length && correctCount === miniExs.length;
+
+    return `
+      <section class="mini-section">
+        <div class="mini-header">
+          <div>
+            <h3>${escapeHtml(tr('applyNowTitle'))}</h3>
+            <p>${escapeHtml(tr('applyNowSub', { count: miniExs.length }))}</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            ${answeredCount > 0 ? `<span class="pill ${allCorrect ? 'accent' : ''}">${escapeHtml(tr('miniCheckScore', { correct: correctCount, total: miniExs.length }))}</span>` : ''}
+            ${showReset ? `<button type="button" class="btn btn-ghost btn-sm" data-action="mini-reset" data-lesson-id="${lesson.id}">↻ ${escapeHtml(tr('miniCheckRetry'))}</button>` : ''}
+          </div>
+        </div>
+        ${cardsHtml}
+        ${allCorrect ? `
+          <div class="mini-banner-done">
+            <span>✓ ${escapeHtml(tr('miniCheckAllDone'))}</span>
+            ${nextLesson ? `<button type="button" class="btn btn-primary btn-sm" data-lesson="${nextLesson.id}">${escapeHtml(tr('nextLesson'))} →</button>` : ''}
+          </div>
+        ` : ''}
+      </section>
+    `;
+  }
+
   function renderModule() {
     const mod = moduleById[ui.moduleId] || modules[0];
     if (!mod) return renderHome();
@@ -430,40 +541,84 @@
     const ms = getModuleStats(mod);
     const activeLesson = mod.lessons.find((l) => l.id === ui.lessonId) || mod.lessons[0];
     ui.lessonId = activeLesson ? activeLesson.id : null;
+    const groups = getLessonGroups(mod);
 
     let bodyHtml = '';
     if (ui.moduleTab === 'theory' && activeLesson) {
       const lIdx = mod.lessons.findIndex((l) => l.id === activeLesson.id);
       const isDone = !!state.lessonsDone[activeLesson.id];
+      const prevLesson = mod.lessons[lIdx - 1];
       const nextLesson = mod.lessons[lIdx + 1];
+      const stepPct = Math.round(((lIdx + 1) / mod.lessons.length) * 100);
 
-      const listHtml = mod.lessons.map((l) => {
-        const done = !!state.lessonsDone[l.id];
-        return `
-          <button type="button" class="lesson-item ${l.id === activeLesson.id ? 'active' : ''}" data-lesson="${l.id}">
-            <span class="lesson-dot ${done ? 'done' : ''}">${done ? '✓' : ''}</span>
-            <span>
-              <div class="lesson-item-title">${plainBilingual(l.title)}</div>
-              <div class="lesson-item-sub">${escapeHtml(l.readTime || '4 min')}</div>
-            </span>
-          </button>
-        `;
-      }).join('');
+      const listHtml = groups.map((grp) => `
+        <div class="lesson-group">
+          <div class="lesson-group-title">${plainBilingual(grp.label)}</div>
+          <div class="lesson-group-items">
+            ${grp.items.map(({ lesson: l, index }) => {
+              const done = !!state.lessonsDone[l.id];
+              const lExs = getLessonExercises(mod, l);
+              const solvedCount = lExs.filter((ex) => {
+                const st = state.exerciseStats[ex.id];
+                return st && st.correct > 0;
+              }).length;
+              return `
+                <button type="button" class="lesson-item ${l.id === activeLesson.id ? 'active' : ''}" data-lesson="${l.id}">
+                  <span class="lesson-dot ${done ? 'done' : ''}">${done ? '✓' : (index + 1)}</span>
+                  <span style="min-width:0;">
+                    <div class="lesson-item-title">${plainBilingual(l.title)}</div>
+                    <div class="lesson-item-sub">${escapeHtml(l.readTime || '2 min')}${lExs.length ? ` · ${solvedCount}/${lExs.length}` : ''}</div>
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const mobileOptions = groups.map((grp) => `
+        <optgroup label="${escapeHtml(lang() === 'sr' ? fmtSr(grp.label.sr, script()) : grp.label.de)}">
+          ${grp.items.map(({ lesson: l, index }) => {
+            const doneMark = state.lessonsDone[l.id] ? '✓ ' : '';
+            const titleText = lang() === 'sr' ? fmtSr(l.title.sr, script()) : l.title.de;
+            return `<option value="${l.id}" ${l.id === activeLesson.id ? 'selected' : ''}>${doneMark}${index + 1}. ${escapeHtml(titleText)}</option>`;
+          }).join('')}
+        </optgroup>
+      `).join('');
 
       bodyHtml = `
+        <div class="mobile-step-picker">
+          <select id="mobile-step-select" class="step-select" aria-label="${escapeHtml(tr('chooseStepMobile'))}">
+            ${mobileOptions}
+          </select>
+        </div>
+
         <div class="lesson-layout">
           <div class="lesson-list">${listHtml}</div>
           <article class="card lesson-article">
+            <div class="step-banner">
+              <span class="step-kicker">${escapeHtml(tr('stepOf', { cur: lIdx + 1, total: mod.lessons.length }))}${activeLesson.group ? ' · ' + plainBilingual(activeLesson.group) : ''}</span>
+              <span style="font-size:12.5px;color:var(--ink-soft);">${escapeHtml(activeLesson.readTime || '2 min')}</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:16px;height:5px;">
+              <div class="progress-fill" style="width:${stepPct}%"></div>
+            </div>
+
             <h2>${plainBilingual(activeLesson.title)}</h2>
-            <div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:14px;">${escapeHtml(activeLesson.readTime || '4 min')}</div>
             ${activeLesson.blocks.map(renderLessonBlock).join('')}
+
+            ${renderMiniCheckSection(mod, activeLesson, nextLesson)}
+
             <div class="quiz-actions" style="border-top:1px solid var(--border);padding-top:16px;margin-top:24px;">
-              <button type="button" class="btn ${isDone ? 'btn-secondary' : 'btn-primary'}" data-action="toggle-lesson" data-lesson-id="${activeLesson.id}">
-                ${isDone ? '✓ ' + escapeHtml(tr('markedDone')) : escapeHtml(tr('markDone'))}
-              </button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${prevLesson ? `<button type="button" class="btn btn-ghost btn-sm" data-lesson="${prevLesson.id}">← ${escapeHtml(tr('prevLesson'))}</button>` : ''}
+                <button type="button" class="btn ${isDone ? 'btn-secondary' : 'btn-ghost'} btn-sm" data-action="toggle-lesson" data-lesson-id="${activeLesson.id}">
+                  ${isDone ? '✓ ' + escapeHtml(tr('markedDone')) : escapeHtml(tr('markDone'))}
+                </button>
+              </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 ${nextLesson
-                  ? `<button type="button" class="btn btn-secondary" data-lesson="${nextLesson.id}">${escapeHtml(tr('nextLesson'))} →</button>`
+                  ? `<button type="button" class="btn btn-primary" data-lesson="${nextLesson.id}">${escapeHtml(tr('nextLesson'))} →</button>`
                   : `<button type="button" class="btn btn-primary" data-action="start-module-quiz" data-mod="${mod.id}">${escapeHtml(tr('startPractice'))} →</button>`
                 }
               </div>
@@ -507,7 +662,7 @@
       <div>
         <button type="button" class="back-link" data-nav="home">← ${escapeHtml(tr('backHome'))}</button>
         <header class="page-head">
-          <div class="eyebrow">${escapeHtml(ms.doneLessons + '/' + ms.totalLessons + ' ' + tr('lessonsUnit'))}${ms.accuracy != null ? ' · ' + ms.accuracy + '%' : ''}</div>
+          <div class="eyebrow">${escapeHtml(groups.length + ' ' + tr('sectionsUnit') + ' · ' + ms.doneLessons + '/' + ms.totalLessons + ' ' + tr('stepsUnit'))}${ms.accuracy != null ? ' · ' + ms.accuracy + '%' : ''}</div>
           <h1 class="page-title">${plainBilingual(mod.title)}</h1>
           <p class="page-sub">${plainBilingual(mod.description)}</p>
         </header>
@@ -943,10 +1098,11 @@
       return;
     }
 
-    // Diacritic helper buttons
+    // Diacritic helper buttons (works for both main quiz and inline mini-checks!)
     const ins = btn.getAttribute('data-insert');
     if (ins) {
-      const inp = document.getElementById('quiz-text-input');
+      const targetId = btn.getAttribute('data-insert-target') || 'quiz-text-input';
+      const inp = document.getElementById(targetId);
       if (inp) {
         const start = inp.selectionStart != null ? inp.selectionStart : inp.value.length;
         const end = inp.selectionEnd != null ? inp.selectionEnd : inp.value.length;
@@ -1017,6 +1173,25 @@
       saveState(state);
       if (state.lessonsDone[lid]) showToast(tr('toastLessonDone'));
       render();
+    } else if (action === 'mini-opt') {
+      const exId = btn.getAttribute('data-ex-id');
+      const lessonId = btn.getAttribute('data-lesson-id');
+      const optIdx = Number(btn.getAttribute('data-opt'));
+      const ex = exerciseById[exId];
+      if (!ex || (ui.miniAnswers[exId] && ui.miniAnswers[exId].answered)) return;
+      const isCorrect = optIdx === ex.answerIndex;
+      ui.miniAnswers[exId] = { answered: true, correct: isCorrect, selectedIndex: optIdx };
+      recordAnswer(state, exId, isCorrect);
+      checkAutoCompleteLesson(lessonId);
+      render();
+    } else if (action === 'mini-reset') {
+      const lessonId = btn.getAttribute('data-lesson-id');
+      const mod = moduleById[ui.moduleId];
+      const lesson = mod && mod.lessons.find((l) => l.id === lessonId);
+      if (lesson && lesson.exerciseIds) {
+        lesson.exerciseIds.forEach((id) => { delete ui.miniAnswers[id]; });
+      }
+      render();
     } else if (action === 'choose-opt') {
       answerCurrentMc(Number(btn.getAttribute('data-opt')));
     } else if (action === 'next-q') {
@@ -1051,17 +1226,56 @@
     }
   });
 
-  // Form submit for typed quiz answers
+  function checkAutoCompleteLesson(lessonId) {
+    const mod = moduleById[ui.moduleId];
+    const lesson = mod && mod.lessons.find((l) => l.id === lessonId);
+    if (!lesson || !lesson.exerciseIds || !lesson.exerciseIds.length) return;
+    const allOk = lesson.exerciseIds.every((id) => ui.miniAnswers[id] && ui.miniAnswers[id].correct);
+    if (allOk && !state.lessonsDone[lessonId]) {
+      state.lessonsDone[lessonId] = true;
+      saveState(state);
+      showToast(tr('toastLessonDone'));
+    }
+  }
+
+  // Form submit for typed quiz answers & inline mini-check inputs
   document.addEventListener('submit', (e) => {
     if (e.target && e.target.id === 'quiz-input-form') {
       e.preventDefault();
       const inp = document.getElementById('quiz-text-input');
       answerCurrentInput(inp ? inp.value : '');
+      return;
+    }
+    if (e.target && e.target.classList && e.target.classList.contains('mini-input-form')) {
+      e.preventDefault();
+      const exId = e.target.getAttribute('data-ex-id');
+      const lessonId = e.target.getAttribute('data-lesson-id');
+      const inp = document.getElementById(`mini-input-${exId}`);
+      const trimmed = ((inp && inp.value) || '').trim();
+      if (!trimmed) {
+        ui.miniAnswers[exId] = { answered: false, inputVal: '', inputError: tr('emptyInput') };
+        render();
+        return;
+      }
+      const ex = exerciseById[exId];
+      if (!ex) return;
+      const normUser = normalizeAnswer(trimmed);
+      const isCorrect = (ex.answers || []).some((a) => normalizeAnswer(a) === normUser);
+      ui.miniAnswers[exId] = { answered: true, correct: isCorrect, inputVal: trimmed, inputError: '' };
+      recordAnswer(state, exId, isCorrect);
+      checkAutoCompleteLesson(lessonId);
+      render();
     }
   });
 
-  // Import JSON backup
+  // Mobile step selector & Import JSON backup
   document.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'mobile-step-select') {
+      ui.lessonId = e.target.value;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (e.target && e.target.id === 'import-file-input') {
       const file = e.target.files && e.target.files[0];
       if (!file) return;

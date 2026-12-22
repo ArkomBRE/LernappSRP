@@ -26,6 +26,28 @@ window.SrpskiLab.referenceSheets = [
     ],
   },
   {
+    id: 'ref-pron',
+    title: { de: 'Personalpronomen (alle 7 Fälle: betont / kurz)', sr: 'Lične zamenice (svih 7 padeža: naglašeni / kratki)' },
+    headers: [
+      { de: 'Fall', sr: 'Padež' },
+      'ja',
+      'ti',
+      'on / ono',
+      'ona',
+      'mi',
+      'vi',
+      'oni / one / ona',
+    ],
+    rows: [
+      ['Nom.', 'ja', 'ti', 'on / ono', 'ona', 'mi', 'vi', 'oni / one / ona'],
+      ['Gen.', 'mene (me)', 'tebe (te)', 'njega (ga)', 'nje (je)', 'nas (nas)', 'vas (vas)', 'njih (ih)'],
+      ['Dat.', 'meni (mi)', 'tebi (ti)', 'njemu (mu)', 'njoj (joj)', 'nama (nam)', 'vama (vam)', 'njima (im)'],
+      ['Akuz.', 'mene (me)', 'tebe (te)', 'njega (ga)', 'nju (je / ju)', 'nas (nas)', 'vas (vas)', 'njih (ih)'],
+      ['Inst.', 'mnom (sa mnom)', 'tobom', 'njim / njime', 'njom / njome', 'nama', 'vama', 'njima'],
+      ['Lok.', '(o) meni', '(o) tebi', '(o) njemu', '(o) njoj', '(o) nama', '(o) vama', '(o) njima'],
+    ],
+  },
+  {
     id: 'ref-glas',
     title: { de: 'Alle wichtigen Lautwechsel auf einen Blick', sr: 'Pregled svih ključnih glasovnih promena' },
     headers: [

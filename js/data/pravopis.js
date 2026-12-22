@@ -1,4 +1,4 @@
-/* Module 2: Pravopis (Rechtschreibung & Zeichensetzung) */
+/* Module 2: Pravopis (Rechtschreibung & Stil) — Step-by-step micro-learning */
 window.SrpskiLab = window.SrpskiLab || {};
 window.SrpskiLab.modules = window.SrpskiLab.modules || [];
 
@@ -7,252 +7,179 @@ window.SrpskiLab.modules.push({
   glyph: 'Ч',
   title: { de: 'Pravopis & Stil', sr: 'Pravopis i stil' },
   subtitle: {
-    de: 'č/ć, dž/đ, ne, bih/bi, jer/je l’, svoj & Kommas',
-    sr: 'č/ć, dž/đ, negacija, bih/bi, jer/je l’, svoj i zarez',
+    de: 'Eine Regel pro Schritt: č/ć, dž/đ, ne, bih/bi, svoj & Kommas',
+    sr: 'Pravilo po pravilo: č/ć, dž/đ, negacija, bih/bi, svoj i zarez',
   },
   description: {
-    de: 'Genau hier verrät sich sofort, ob jemand Serbisch in der Schule gelernt hat. Die wichtigsten Rechtschreibregeln für souveräne, fehlerfreie Texte.',
-    sr: 'Upravo ovde se odmah vidi da li je neko učio srpski u školi. Najvažnija pravopisna pravila za siguran i tačan tekst.',
+    de: 'Statt alle Rechtschreibregeln auf einmal zu büffeln, lernst du hier je eine klare Regel — und wendest sie sofort an zwei Beispielen an.',
+    sr: 'Umesto učenja svih pravila odjednom, ovde savladavaš po jedno jasno pravilo i odmah ga proveravaš kroz dva primera.',
   },
   lessons: [
     {
-      id: 'pr-cc-djd',
-      title: { de: 'č vs. ć und dž vs. đ systematisch', sr: 'č i ć, dž i đ bez pogađanja' },
-      readTime: '5 min',
+      id: 'pr-cc',
+      group: { de: 'Teil 1 · Laute & Buchstaben', sr: 'Deo 1 · Glasovi i slova' },
+      title: { de: 'č vs. ć über Wortbildung', sr: 'č i ć po tvorbi reči' },
+      readTime: '2 min',
+      exerciseIds: ['pr-ex-6', 'pr-ex-13'],
       blocks: [
         {
-          type: 'p',
-          text: {
-            de: 'Statt nach Gefühl zu raten, helfen **Suffixe und Wortbildung**! Mit wenigen sicheren Mustern triffst du in 90 % der Fälle auf Anhieb richtig.',
-            sr: 'Umesto da pogađaš po sluhu, osloni se na sufikse i tvorbu reči! Sa nekoliko jasnih obrazaca pogađaš tačno u ogromnoj većini slučajeva.',
-          },
-        },
-        {
-          type: 'h3',
-          text: { de: 'Fast immer Ć (weich)', sr: 'Skoro uvek Ć (meko)' },
-        },
-        {
           type: 'ul',
           items: [
-            {
-              de: 'Alle **Infinitive auf -ći**: [[doći, moći, reći, ići, naći, pomoći, stići, ući]].',
-              sr: 'Svi infinitivi na -ći: doći, moći, reći, ići, naći, pomoći, stići, ući.',
-            },
-            {
-              de: 'Familiennamen & Patronyme auf **-ić / -ović / -ević**: [[Petrović, Jovanović, Marković]].',
-              sr: 'Prezimena na -ić / -ović / -ević: Petrović, Jovanović, Marković.',
-            },
-            {
-              de: 'Alle **Substantive auf -ost → -oća** ([[čistoća, samoća, teškoća]]) und Verkleinerungen auf **-ić** ([[gradić, brodić]]).',
-              sr: 'Apstraktne imenice na -oća (čistoća, samoća, teškoća) i deminutivi na -ić (gradić, brodić).',
-            },
-            {
-              de: 'Das **[[glagolski prilog]]** / Präsens-Hilfsverb **[[ću, ćeš, će, ćemo, ćete, će]]**: [[pisaću, radiće]].',
-              sr: 'Oblici pomoćnog glagola hteti (ću, ćeš, će, ćemo, ćete) i futur: pisaću, radiće.',
-            },
+            { de: '**Fast immer Ć (weich):** alle Infinitive auf **-ći** ([[doći, moći, reći, ići]]), Familiennamen auf **-ić/-ović** ([[Marković]]), Substantive auf **-oća** ([[teškoća, čistoća]]) und Futur-Hilfsverb **[[ću, ćeš, će]]**.', sr: 'Skoro uvek Ć: infinitivi na -ći (doći, moći, reći), prezimena na -ić/-ović, imenice na -oća (teškoća) i pomoćni glagol ću/ćeš/će.' },
+            { de: '**Fast immer Č (hart):** Berufe auf **-ač / -ičar** ([[vozač, pevač, političar]]), Diminutive auf **-čić** (erst **č**, dann **ć**: [[kamenčić, prozorčić]]) und Lautwechsel **k/c → č** ([[ruka → ručni]], [[mesec → mesečni]]).', sr: 'Skoro uvek Č: -ač/-ičar (vozač, političar), deminutivi na -čić (kamenčić, prozorčić) i promena k/c → č (ručni, mesečni).' },
           ],
         },
-        {
-          type: 'h3',
-          text: { de: 'Fast immer Č (hart)', sr: 'Skoro uvek Č (tvrdo)' },
-        },
-        {
-          type: 'ul',
-          items: [
-            {
-              de: 'Berufs- und Täter-Suffixe **-ač, -ičar, -oč**: [[pevač, vozač, prevodilac/čitalac]], [[političar]], [[slučaj]].',
-              sr: 'Imenice za vršioce radnje na -ač, -ičar: pevač, vozač, političar, fizičar.',
-            },
-            {
-              de: 'Endungen **-čić** (beachte: erstes **č**, zweites **ć**!): [[kamenčić, prozorčić, majmunčić]].',
-              sr: 'Deminutivi na -čić (prvo č, drugo ć!): kamenčić, prozorčić, dečakčić.',
-            },
-            {
-              de: 'Ergebnis einer **Palatalizacija** von **k → č** und **c → č**: [[ruka → ručni]], [[muka → mučiti]], [[junak → junače]], [[mesec → mesečni]].',
-              sr: 'Rezultat palatalizacije (k → č, c → č): ruka → ručni, muka → mučiti, junak → junače, mesec → mesečni.',
-            },
-          ],
-        },
-        {
-          type: 'h3',
-          text: { de: 'DŽ vs. Đ', sr: 'DŽ i Đ' },
-        },
+      ],
+    },
+    {
+      id: 'pr-djd',
+      group: { de: 'Teil 1 · Laute & Buchstaben', sr: 'Deo 1 · Glasovi i slova' },
+      title: { de: 'dž vs. đ sicher erkennen', sr: 'dž i đ bez pogađanja' },
+      readTime: '2 min',
+      exerciseIds: ['pr-ex-5', 'pr-ex-11'],
+      blocks: [
         {
           type: 'ul',
           items: [
-            {
-              de: '**Đ** entsteht im Serbischen durch **Jotovanje von d + j → đ** ([[mlad → mlađi]], [[sladak → slađi]], [[doći → dođem]], [[viđati]]) oder in Suffixen wie [[-đa]].',
-              sr: 'Đ najčešće nastaje jotovanjem (d + j → đ): mlad → mlađi, sladak → slađi, doći → dođem.',
-            },
-            {
-              de: '**Dž** steht überwiegend in **Lehnwörtern** ([[džep, džem, džez, budžet, menadžer, pidžama]]) oder durch **Stimmhaftigkeitsangleichung č/c + b → džb** ([[narudžbina]] von [[naručiti]], [[svedodžba]], [[otadžbina]] von [[otac]]!).',
-              sr: 'Dž je najčešće u pozajmljenicama (džep, budžet, menadžer) ili nastaje jednačenjem po zvučnosti (narudžbina, svedodžba, otadžbina).',
-            },
+            { de: '**Đ** entsteht im Serbischen durch **d + j → đ** ([[mlad → mlađi]], [[sladak → slađi]], [[doći → dođem]], [[viđati]]).', sr: 'Đ nastaje jotovanjem (d + j → đ): mlad → mlađi, sladak → slađi, doći → dođem.' },
+            { de: '**Dž** steht meist in **Lehnwörtern** ([[džep, budžet, menadžer, pidžama]]) oder durch Stimmhaftigkeitsangleichung **č/c + b → džb** ([[naručiti → narudžbina]], [[svedodžba]], [[otac → otadžbina]]).', sr: 'Dž je najčešće u pozajmljenicama (džep, budžet, menadžer) ili nastaje jednačenjem po zvučnosti (narudžbina, svedodžba, otadžbina).' },
           ],
         },
       ],
     },
     {
       id: 'pr-negacija',
-      title: { de: 'Negation „ne“: getrennt vs. zusammen', sr: 'Negacija „ne“: odvojeno ili spojeno' },
-      readTime: '4 min',
+      group: { de: 'Teil 2 · Getrennt & zusammen', sr: 'Deo 2 · Odvojeno i spojeno' },
+      title: { de: 'Negation „ne“ & die 4 Ausnahmen', sr: 'Negacija „ne“ i 4 izuzetka' },
+      readTime: '2 min',
+      exerciseIds: ['pr-ex-3', 'pr-ex-14'],
       blocks: [
-        {
-          type: 'p',
-          text: {
-            de: 'Die Grundregel ist überraschend einfach — man muss nur die **vier festen Verb-Ausnahmen** auswendig kennen:',
-            sr: 'Osnovno pravilo je jednostavno — dovoljno je zapamtiti četiri čvrsta izuzetka kod glagola:',
-          },
-        },
         {
           type: 'ul',
           items: [
-            {
-              de: '**Vor Verben: GETRENNT.** [[ne znam]], [[ne mogu]], [[ne želim]], [[ne radim]], [[ne volim]], [[ne smem]].',
-              sr: 'Uz glagole: ODVOJENO. ne znam, ne mogu, ne želim, ne radim, ne volim, ne smem.',
-            },
-            {
-              de: '**Die 4 festen Ausnahmen (ZUSAMMEN):** **[[neću, nisam, nemam, nemoj]]** (+ ihre gebeugten Formen: [[nećeš, nismo, nemaju, nemojte]]).',
-              sr: 'Četiri izuzetka (SPOJENO): neću, nisam, nemam, nemoj (i svi njihovi oblici: nećeš, nismo, nemaju, nemojte).',
-            },
-            {
-              de: '**Vor Substantiven, Adjektiven & Adverbien: ZUSAMMEN.** [[nesreća]], [[nepravda]], [[nemoguć]], [[nepoznat]], [[neljubazan]], [[nedovoljno]], [[neodgovoran]].',
-              sr: 'Uz imenice, prideve i priloge: SPOJENO. nesreća, nepravda, nemoguć, nepoznat, neljubazan, nedovoljno.',
-            },
-            {
-              de: '**Kontrast-Ausnahme:** Bei ausdrücklichem Gegensatz (*nicht X, sondern Y*) schreibt man getrennt: [[To nije veliko, nego malo]], [[ne dobro nego loše]], [[ne danas već sutra]].',
-              sr: 'Kod suprotstavljanja (ne X, nego Y) piše se odvojeno: ne dobro nego loše, ne danas već sutra.',
-            },
+            { de: '**Vor Verben: GETRENNT.** [[ne znam]], [[ne mogu]], [[ne želim]], [[ne radim]].', sr: 'Uz glagole: ODVOJENO (ne znam, ne mogu, ne želim).' },
+            { de: '**Die 4 Ausnahmen (ZUSAMMEN):** **[[neću, nisam, nemam, nemoj]]** (inkl. aller Formen wie [[nećemo, nismo, nemaju]]).', sr: 'Četiri izuzetka (SPOJENO): neću, nisam, nemam, nemoj.' },
+            { de: '**Vor Nomen, Adjektiven & Adverbien: ZUSAMMEN.** [[nesreća]], [[nemoguć]], [[nezadovoljan]], [[nedovoljno]].', sr: 'Uz imenice, prideve i priloge: SPOJENO (nesreća, nemoguć, nezadovoljan).' },
+            { de: '**Verben mit festem „ne-“:** [[nedostajati]] & [[nestati]] werden immer zusammen geschrieben.', sr: 'Glagoli u kojima je „ne“ deo korena (nedostajati, nestati) uvek idu spojeno.' },
           ],
-        },
-        {
-          type: 'compare',
-          wrong: 'neznam / nemogu / ne ćemo stići / ne zadovoljan',
-          wrongNote: { de: 'Häufigste Chat- & Schreibfehler', sr: 'Najčešće greške u pisanju' },
-          right: 'ne znam / ne mogu / nećemo stići / nezadovoljan',
-          rightNote: { de: 'Verb getrennt (außer 4 Ausnahmen), Adjektiv zusammen!', sr: 'Glagol odvojeno (osim 4 izuzetka), pridev spojeno!' },
-        },
-        {
-          type: 'callout',
-          variant: 'trap',
-          title: { de: 'Achtung bei „nedostaje“ & „nestane“', sr: 'Pazi na „nedostaje“ i „nestane“' },
-          text: {
-            de: '[[Nedostajati]] (fehlen) und [[nestati]] (verschwinden) enthalten [[ne]] als festen **Wortbestandteil**, nicht als Verneinung — deshalb **immer zusammen**!',
-            sr: 'U glagolima „nedostajati“ i „nestati“ deo „ne“ pripada samoj reči, nije negacija — zato se uvek pišu spojeno!',
-          },
         },
       ],
     },
     {
-      id: 'pr-clasics',
-      title: { de: 'Die großen Klassiker: jel’/jer, bih/bi, svoj & li', sr: 'Klasične zamke: jel’/jer, bih/bi, svoj i li' },
-      readTime: '5 min',
+      id: 'pr-jer-jel',
+      group: { de: 'Teil 2 · Getrennt & zusammen', sr: 'Deo 2 · Odvojeno i spojeno' },
+      title: { de: '„li“, „da li“ / „je l’“ vs. „jer“', sr: '„li“, „da li“ / „je l’“ naspram „jer“' },
+      readTime: '2 min',
+      exerciseIds: ['pr-ex-1', 'pr-ex-15'],
       blocks: [
         {
-          type: 'h3',
-          text: { de: '1. „je l’“ vs. „jel’“ vs. „jer“ vs. „da li“', sr: '1. „je l’“ vs. „jer“ vs. „da li“' },
+          type: 'compare',
+          wrong: 'Jel znaš jer dolazi? / Dali ideš?',
+          wrongNote: { de: '„jer“ als Frage und „li“ zusammen — falsch!', sr: 'Pogrešno „jer“ i spojeno „dali“!' },
+          right: 'Je l’ znaš da li dolazi? / Kasnim jer je gužva.',
+          rightNote: { de: '„jer“ = weil | „li“ immer getrennt | formell immer „da li“!', sr: '„jer“ = zato što | „li“ uvek odvojeno | formalno uvek „da li“!' },
         },
+      ],
+    },
+    {
+      id: 'pr-klassiker',
+      group: { de: 'Teil 2 · Getrennt & zusammen', sr: 'Deo 2 · Odvojeno i spojeno' },
+      title: { de: 'nijedan, pre podne & sumnjam', sr: 'nijedan, pre podne i sumnjam' },
+      readTime: '1 min',
+      exerciseIds: ['pr-ex-9', 'pr-ex-12'],
+      blocks: [
         {
           type: 'ul',
           items: [
-            {
-              de: '**[[jer]]** = **weil / denn** (Begründung!). [[Kasnim jer je bila gužva.]]',
-              sr: '„jer“ = uzročni veznik (zato što). Kasnim jer je bila gužva.',
-            },
-            {
-              de: '**[[je l’]]** = Kurzform von **[[je li]]** (Frage!). Nur umgangssprachlich, **getrennt** mit Apostroph! [[Je l’ ideš sutra?]] Im formellen Text immer **[[Da li]]**: [[Da li ideš sutra?]]',
-              sr: '„je l’“ = skraćeno od „je li“ (upitno!). Piše se odvojeno sa apostrofom. U formalnom tekstu uvek koristi „da li“: Da li ideš sutra?',
-            },
+            { de: '**[[sumnjam]]** (nicht *sumljam*) — vom Substantiv [[sumnja]] (Zweifel).', sr: '„sumnjam“ (ne „sumljam“) — od imenice „sumnja“.' },
+            { de: '**[[nijedan]]** (Pronomen = *kein einziger*: [[nijedan student]]) vs. **[[ni jedan]]** (Verstärkung: *nicht mal einer*).', sr: '„nijedan“ (odrična zamenica, spojeno) naspram pojačanog „ni jedan“.' },
+            { de: '**[[pre podne]] / [[po podne]]** (Adverb: getrennt) vs. **[[prepodne]] / [[popodne]]** (Substantiv: zusammen).', sr: '„pre podne / po podne“ (prilog, odvojeno) naspram „prepodne / popodne“ (imenica, spojeno).' },
           ],
         },
+      ],
+    },
+    {
+      id: 'pr-bih',
+      group: { de: 'Teil 3 · Verben & Pronomen', sr: 'Deo 3 · Glagoli i zamenice' },
+      title: { de: 'Konditional: bih / bi / bismo / biste', sr: 'Potencijal: bih / bi / bismo / biste' },
+      readTime: '1 min',
+      exerciseIds: ['pr-ex-2', 'pr-ex-16'],
+      blocks: [
         {
-          type: 'h3',
-          text: { de: '2. „bih / bi / bismo / biste“ — niemals „ja bi“!', sr: '2. „bih / bi / bismo / biste“ — nikada „ja bi“!' },
+          type: 'table',
+          headers: [
+            { de: 'Person', sr: 'Lice' },
+            { de: 'Richtig', sr: 'Pravilno' },
+            { de: 'Typisch falsch', sr: 'Česta greška' },
+          ],
+          rows: [
+            ['ja', 'bih hteo', 'ja bi hteo'],
+            ['ti / on / ona / oni', 'bi hteo / bi hteli', '—'],
+            ['mi', 'bismo hteli', 'mi bi hteli'],
+            ['vi', 'biste hteli', 'vi bi hteli'],
+          ],
         },
-        {
-          type: 'compare',
-          wrong: 'Ja bi hteo da dođem. / Mi bi išli.',
-          wrongNote: { de: 'Umgangssprachlich, aber falsch!', sr: 'Kolokvijalno, ali nepravilno!' },
-          right: 'Ja bih hteo da dođem. / Mi bismo išli.',
-          rightNote: { de: 'ja → bih | ti/on/ona/oni → bi | mi → bismo | vi → biste', sr: 'ja → bih | ti/on/oni → bi | mi → bismo | vi → biste' },
-        },
-        {
-          type: 'h3',
-          text: { de: '3. Reflexivpronomen „svoj“ vs. „moj / tvoj / njegov“', sr: '3. Povratna zamenica „svoj“ vs. „moj / tvoj / njegov“' },
-        },
+      ],
+    },
+    {
+      id: 'pr-svoj',
+      group: { de: 'Teil 3 · Verben & Pronomen', sr: 'Deo 3 · Glagoli i zamenice' },
+      title: { de: 'Reflexivpronomen „svoj“ vs. „njegov“', sr: 'Povratna zamenica „svoj“' },
+      readTime: '2 min',
+      exerciseIds: ['pr-ex-7', 'pr-ex-17'],
+      blocks: [
         {
           type: 'p',
           text: {
-            de: 'Gehört das Objekt dem **Subjekt des Satzes**, verwendet das gehobene Serbisch **[[svoj]]** (bei allen Personen!). Das gilt besonders zwingend in der 3. Person, weil [[njegov]] dort eine *andere* Person meint!',
-            sr: 'Kada objekat pripada subjektu rečenice, u standardnom srpskom koristi se povratno-prisvojna zamenica „svoj“ (u svim licima). U 3. licu ovo menja značenje!',
+            de: 'Gehört ein Gegenstand oder eine Sache **dem Subjekt des Satzes**, verwendet man im Serbischen **[[svoj]]** — in der 3. Person ist das sogar **sinnentscheidend**:',
+            sr: 'Kada nešto pripada subjektu rečenice, koristi se „svoj“. U 3. licu ova razlika menja značenje rečenice:',
           },
         },
         {
           type: 'compare',
           wrong: 'Marko je uzeo njegov kaput. (= fremder Mantel!)',
-          wrongNote: { de: 'Meint den Mantel eines ANDEREN Mannes', sr: 'Znači kaput nekog drugog čoveka!' },
-          right: 'Marko je uzeo svoj kaput. (= Markos eigener Mantel)',
-          rightNote: { de: 'Standard: auch „Ja volim svoj posao.“ (besser als „moj“)', sr: 'Standard: i u 1. i 2. licu prednost ima „svoj“' },
-        },
-        {
-          type: 'h3',
-          text: { de: '4. „sumljam“ vs. „sumnjam“, „dal“ vs. „da l’“', sr: '4. Česte leksičko-pravopisne greške' },
-        },
-        {
-          type: 'ul',
-          items: [
-            { de: '**[[sumnjam]]** (nicht *sumljam*) — abgeleitet vom Substantiv [[sumnja]] (Zweifel).', sr: '„sumnjam“ (ne „sumljam“) — od imenice „sumnja“.' },
-            { de: '**[[pre podne]]** / **[[po podne]]** (Adverbien getrennt!) vs. **[[prepodne]]** / **[[popodne]]** (als Substantiv zusammen).', sr: '„pre podne / po podne“ (prilog, odvojeno) naspram „prepodne / popodne“ (imenica, spojeno).' },
-            { de: '**[[da li]]**, **[[je li]]**, **[[ne bi li]]** — **[[li]]** steht **immer getrennt**!', sr: 'Rečca „li“ se uvek piše odvojeno: da li, je li, znaš li.' },
-            { de: '**[[ni jedan]]** (nicht mal einer, Verstärkung) vs. **[[nijedan]]** (kein einziger, Pronomen: [[nijedan student]]).', sr: '„nijedan“ (zamenica, spojeno: nijedan student) naspram pojačanog „ni jedan“ (ni jedan jedini).' },
-          ],
+          wrongNote: { de: 'Bezeichnet den Mantel eines ANDEREN Mannes!', sr: 'Znači kaput nekog drugog čoveka!' },
+          right: 'Marko je uzeo svoj kaput. (= sein eigener)',
+          rightNote: { de: 'Auch in der 1./2. Person klingt „svoj“ gehobener!', sr: 'I u 1. i 2. licu standard daje prednost „svoj“.' },
         },
       ],
     },
     {
-      id: 'pr-komma-gross',
-      title: { de: 'Kommasetzung & Groß-/Kleinschreibung', sr: 'Zarez i veliko/malo slovo' },
-      readTime: '4 min',
+      id: 'pr-komma',
+      group: { de: 'Teil 4 · Kommas & Großschreibung', sr: 'Deo 4 · Zarez i veliko slovo' },
+      title: { de: 'Kommasetzung: „da“ vs. „ali“', sr: 'Zarez ispred „da“ i „ali“' },
+      readTime: '2 min',
+      exerciseIds: ['pr-ex-4', 'pr-ex-18'],
       blocks: [
         {
-          type: 'p',
-          text: {
-            de: 'Die serbische Kommasetzung ist **logischer und sparsamer als im Deutschen**: Vor einfachem **[[da]]** (Inhaltssatz) steht in der Regel **kein Komma**! Das ist für Aufgewachsene in Österreich eine der wichtigsten Umstellungen.',
-            sr: 'Srpska pravila za zarez su logičnija i štedljivija nego nemačka: ispred običnog „da“ (izrična rečenica) po pravilu nema zareza!',
-          },
-        },
-        {
           type: 'compare',
-          wrong: 'Mislim, da je to dobra ideja. / Rekao je, da dolazi.',
-          wrongNote: { de: 'Deutsche Kommaregel fälschlich übertragen!', sr: 'Pogrešno preneto nemačko pravilo!' },
-          right: 'Mislim da je to dobra ideja. / Rekao je da dolazi.',
-          rightNote: { de: 'Kein Komma vor normalem Inhalts-„da“!', sr: 'Bez zareza ispred izričnog „da“!' },
+          wrong: 'Mislim, da je to dobra ideja.',
+          wrongNote: { de: 'Deutsche Kommaregel falsch übertragen!', sr: 'Pogrešno preneto nemačko pravilo!' },
+          right: 'Mislim da je to dobra ideja, ali nisam siguran.',
+          rightNote: { de: 'Kein Komma vor Inhalts-„da“ · PFLICHT vor „ali, nego, već, jer, međutim“!', sr: 'Bez zareza ispred izričnog „da“ · OBAVEZAN ispred „ali, nego, već, jer, međutim“!' },
         },
+      ],
+    },
+    {
+      id: 'pr-gross',
+      group: { de: 'Teil 4 · Kommas & Großschreibung', sr: 'Deo 4 · Zarez i veliko slovo' },
+      title: { de: 'Groß-/Kleinschreibung & Anrede „Vi“', sr: 'Veliko i malo slovo & „Vi“' },
+      readTime: '2 min',
+      exerciseIds: ['pr-ex-8', 'pr-ex-10'],
+      blocks: [
         {
           type: 'ul',
           items: [
-            {
-              de: '**Komma PFLICHT:** Vor **[[ali, nego, već, međutim, dakle, pa, jer]]** (Gegensatz/Folge/Begründung): [[Hteo sam da dođem, ali nisam stigao.]]',
-              sr: 'Zarez OBAVEZAN ispred suprotnih i zaključnih veznika: ali, nego, već, međutim, dakle, jer.',
-            },
-            {
-              de: '**Komma PFLICHT:** Bei **Vokativ** ([[Ana, javi se!]]), **Aposition** ([[Beograd, glavni grad Srbije, ...]]) und **vorangestelltem Nebensatz** ([[Ako stigneš ranije, javi mi.]]).',
-              sr: 'Zarez OBAVEZAN uz vokativ, apoziciju i ispred glavne rečenice u inverziji (Ako stigneš ranije, javi mi.).',
-            },
-            {
-              de: '**Groß-/Kleinschreibung:** Adjektive auf **-ski, -čki, -ški** werden im Serbischen **IMMER klein** geschrieben — auch wenn sie von Ländern oder Städten kommen! [[srpski jezik]], [[beogradski univerzitet]], [[austrijski zakon]]. (Aber: [[Markova knjiga]], Possessivadjektive auf [[-ov/-ev/-in]] werden **groß** geschrieben!)',
-              sr: 'Pridevi na -ski, -čki, -ški uvek se pišu malim slovom: srpski jezik, beogradski univerzitet, austrijski zakon. Prisvojni pridevi na -ov, -ev, -in pišu se velikim slovom: Markov, Anin.',
-            },
-            {
-              de: '**Anrede „Vi“:** Nur im persönlichen Brief/E-Mail an **eine einzelne Person** groß ([[Hvala Vam na odgovoru!]]). Bei mehreren Personen oder Gruppen immer klein ([[Dragi studenti, molim vas…]]).',
-              sr: '„Vi“ iz poštovanja piše se velikim slovom samo kada se obraćamo jednoj osobi u pismu/mejlu. U obraćanju grupi uvek malim slovom!',
-            },
+            { de: 'Adjektive auf **-ski, -čki, -ški**: **IMMER klein** — [[srpski jezik]], [[beogradski univerzitet]], [[austrijski zakon]].', sr: 'Pridevi na -ski, -čki, -ški: UVEK malim slovom (srpski jezik, beogradski univerzitet).' },
+            { de: 'Possessivadjektive auf **-ov, -ev, -in**: **groß** — [[Markova knjiga]], [[Andrićev roman]], [[Anin predlog]].', sr: 'Prisvojni pridevi na -ov, -ev, -in: velikim slovom (Markova knjiga, Andrićev roman).' },
+            { de: '**Anrede „Vi / Vam“:** Groß **nur an eine einzelne Person** in Brief/E-Mail. An eine Gruppe immer **klein** ([[Poštovane kolege, šaljem vam…]]).', sr: '„Vi / Vam“ iz poštovanja piše se velikim slovom samo jednoj osobi. Grupi uvek malim slovom!' },
           ],
         },
       ],
     },
   ],
   exercises: [
+    // --- Existing IDs preserved (pr-ex-1 .. pr-ex-12) ---
     {
       id: 'pr-ex-1',
       type: 'mc',
@@ -263,12 +190,7 @@ window.SrpskiLab.modules.push({
         sr: 'Izaberi tačnu kombinaciju:',
       },
       sentence: '_____ znaš zašto nije došao? Nije došao _____ je zakasnio na voz.',
-      options: [
-        'Jer / jer',
-        'Je l’ / jel’',
-        'Je l’ / jer',
-        'Jel / jer',
-      ],
+      options: ['Jer / jer', 'Je l’ / jel’', 'Je l’ / jer', 'Jel / jer'],
       answerIndex: 2,
       explanation: {
         de: 'Im ersten Satz steht eine Frage (Kurzform von [[je li]] → **[[Je l’]]**, getrennt mit Apostroph; formeller wäre [[Da li]]). Im zweiten Satz eine Begründung (*weil* → **[[jer]]**).',
@@ -285,12 +207,7 @@ window.SrpskiLab.modules.push({
         sr: 'Izaberi gramatički pravilan oblik:',
       },
       sentence: 'Rado _____ vam pomogli, ali _____ ja morao prvo da proverim podatke.',
-      options: [
-        'bi / bi',
-        'bismo / bih',
-        'bi / bih',
-        'bismo / bi',
-      ],
+      options: ['bi / bi', 'bismo / bih', 'bi / bih', 'bismo / bi'],
       answerIndex: 1,
       explanation: {
         de: '1. Person Plural ([[mi]]) = **[[bismo]]**, 1. Person Singular ([[ja]]) = **[[bih]]**. Die Form [[bi]] gilt nur für [[ti / on / ona / oni]].',
@@ -371,7 +288,7 @@ window.SrpskiLab.modules.push({
       options: ['kamenćić', 'kamenčić', 'kamenčič', 'kamenčic'],
       answerIndex: 1,
       explanation: {
-        de: 'Das Diminutivsuffix lautet immer **-čić** (zuerst hartes **č**, dann weiches **ć**): [[kamenčić, prozorčić, majmunčić]].',
+        de: 'Das Diminutivsuffix lautet immer **-čić** (zuerst hartes **č**, dann weiches **ć**): [[kamenčić, prozorčić]].',
         sr: 'Deminutivni sufiks je uvek -čić (prvo č, drugo ć): kamenčić, prozorčić.',
       },
     },
@@ -393,7 +310,7 @@ window.SrpskiLab.modules.push({
       ],
       answerIndex: 1,
       explanation: {
-        de: 'Gehört das Objekt dem Subjekt, **muss** in der 3. Person **[[svoj]]** stehen! [[Njenu torbu]] bedeutet im Serbischen die Tasche einer *anderen* Frau.',
+        de: 'Gehört das Objekt dem Subjekt, **muss** in der 3. Person **[[svoj]]** stehen! [[Njenu torbu]] bedeutet die Tasche einer *anderen* Frau.',
         sr: 'Kada predmet pripada subjektu u 3. licu, koristi se „svoj“. „Njenu torbu“ označava torbu neke druge žene.',
       },
     },
@@ -449,7 +366,7 @@ window.SrpskiLab.modules.push({
       options: ['Vam (groß, da formell)', 'vam (klein, da mehrere Personen)', 'Vi (groß)', 'Vama (groß)'],
       answerIndex: 1,
       explanation: {
-        de: 'Großes [[Vi / Vam]] nutzt man im Serbischen **nur aus Respekt an eine einzelne Person**. Bei mehreren Personen (Plural) schreibt man immer **klein** ([[vam]]).',
+        de: 'Großes [[Vi / Vam]] nutzt man im Serbischen **nur aus Respekt an eine einzelne Person**. Bei mehreren Personen schreibt man immer **klein** ([[vam]]).',
         sr: 'Veliko „Vi / Vam“ iz poštovanja koristi se samo kada se obraćamo jednoj osobi. U obraćanju grupi uvek se piše malim slovom („vam“).',
       },
     },
@@ -483,8 +400,126 @@ window.SrpskiLab.modules.push({
       options: ['ni jedan', 'nijedan', 'nijednan', 'ni-jedan'],
       answerIndex: 1,
       explanation: {
-        de: 'Als negatives Pronomen (= kein) wird **[[nijedan]]** **zusammen** geschrieben. Getrennt ([[ni jedan]]) nutzt man es nur zur besonderen Betonung: [[nije bilo ni jedan jedini]] oder *nicht einmal einer*.',
-        sr: 'Odrična zamenica „nijedan“ piše se spojeno. Odvojeno „ni jedan“ koristi se samo za isticanje (ni jedan jedini).',
+        de: 'Als negatives Pronomen (= kein) wird **[[nijedan]]** **zusammen** geschrieben.',
+        sr: 'Odrična zamenica „nijedan“ piše se spojeno.',
+      },
+    },
+    // --- New step-specific micro-exercises (pr-ex-13 .. pr-ex-18) ---
+    {
+      id: 'pr-ex-13',
+      type: 'mc',
+      level: 'C1',
+      topic: 'č vs. ć (-oća & -ač)',
+      prompt: {
+        de: 'In welcher Option sind beide Wörter korrekt geschrieben?',
+        sr: 'U kojoj opciji su obe reči pravilno napisane?',
+      },
+      sentence: 'Završeci -ač i -oća:',
+      options: [
+        'vozač i teškoca',
+        'vozać i teškoća',
+        'vozač i teškoća',
+        'vozać i teškoca',
+      ],
+      answerIndex: 2,
+      explanation: {
+        de: 'Berufs-/Täter-Suffix **-ač** hat hartes **č** ([[vozač]]), abstrakte Substantive auf **-oća** haben weiches **ć** ([[teškoća, čistoća]]).',
+        sr: 'Imenice za vršioce radnje imaju č (-ač: vozač), a apstraktne imenice na -oća imaju ć (teškoća, čistoća).',
+      },
+    },
+    {
+      id: 'pr-ex-14',
+      type: 'mc',
+      level: 'C1',
+      topic: 'Negacija (Ausnahme „nedostajati“)',
+      prompt: {
+        de: 'Wähle den fehlerfrei geschriebenen Satz:',
+        sr: 'Izaberi pravilno napisanu rečenicu:',
+      },
+      sentence: 'Pravopis reči sa „ne“:',
+      options: [
+        'Ne dostaje mi samo malo strpljenja, ali ne odustajem.',
+        'Nedostaje mi samo malo strpljenja, ali ne odustajem.',
+        'Nedostaje mi samo malo strpljenja, ali neodustajem.',
+        'Ne dostaje mi samo malo strpljenja, ali neodustajem.',
+      ],
+      answerIndex: 1,
+      explanation: {
+        de: 'Bei **[[nedostajati]]** ist [[ne-]] ein fester Wortbestandteil (→ zusammen). Bei **[[ne odustajem]]** ist es eine normale Verbverneinung (→ getrennt).',
+        sr: 'U glagolu „nedostajati“ deo „ne“ pripada korenu reči (spojeno), dok je „ne odustajem“ obična negacija glagola (odvojeno).',
+      },
+    },
+    {
+      id: 'pr-ex-15',
+      type: 'mc',
+      level: 'C1',
+      topic: 'da li (formelle Frage)',
+      prompt: {
+        de: 'Welche Schreibweise der Frage ist normgerecht?',
+        sr: 'Koji oblik pitanja je pravilno napisan?',
+      },
+      sentence: '_____ ste već dobili naš predlog ugovora?',
+      options: ['Dali', 'Da li', 'Jer', 'Jel'],
+      answerIndex: 1,
+      explanation: {
+        de: 'Die Fragepartikel **[[li]]** steht **immer getrennt**! Formell lautet es **[[Da li]]** (niemals zusammen als *Dali*, das wäre der Maler!).',
+        sr: 'Upitna rečca „li“ uvek se piše odvojeno: Da li.',
+      },
+    },
+    {
+      id: 'pr-ex-16',
+      type: 'mc',
+      level: 'C1',
+      topic: 'Konditional (2. Person Plural)',
+      prompt: {
+        de: 'Wähle die korrekte höfliche Frage:',
+        sr: 'Izaberi pravilan oblik u učtivom pitanju:',
+      },
+      sentence: 'Da li _____ mogli da mi pošaljete dokument do petka?',
+      options: ['bi', 'bih', 'biste', 'bismo'],
+      answerIndex: 2,
+      explanation: {
+        de: 'Bei **[[vi / Vi]]** lautet der Konditional immer **[[biste]]** (nicht *bi*!).',
+        sr: 'Uz zamenicu „vi / Vi“ pravilan oblik potencijala je uvek „biste“.',
+      },
+    },
+    {
+      id: 'pr-ex-17',
+      type: 'mc',
+      level: 'C1',
+      topic: 'svoj (1. Person)',
+      prompt: {
+        de: 'Welcher Satz klingt im Standardserbischen am saubersten?',
+        sr: 'Koja rečenica je najpravilnija u standardnom srpskom?',
+      },
+      sentence: 'Uvek proverim _____ mejlove pre sastanka.',
+      options: ['svoje', 'svojih', 'mojih', 'od mene'],
+      answerIndex: 0,
+      explanation: {
+        de: 'Da die E-Mails dem Subjekt (*ich*) gehören, bevorzugt das Standardserbische **[[svoje mejlove]]** (Akuzativ Plural) statt *moje mejlove*.',
+        sr: 'Pošto mejlovi pripadaju subjektu (ja), standard daje prednost zamenici „svoje“: svoje mejlove.',
+      },
+    },
+    {
+      id: 'pr-ex-18',
+      type: 'mc',
+      level: 'C1',
+      topic: 'Komma (Vokativ & Nebensatz)',
+      prompt: {
+        de: 'Wo fehlt ein Komma?',
+        sr: 'Koja rečenica ima ispravnu interpunkciju?',
+      },
+      sentence: 'Zarez u rečenici:',
+      options: [
+        'Ako stigneš ranije javi mi, Marko.',
+        'Ako stigneš ranije, javi mi, Marko.',
+        'Ako, stigneš ranije javi mi Marko.',
+        'Ako stigneš ranije, javi mi Marko.',
+      ],
+      answerIndex: 1,
+      explanation: {
+        de: 'Nach einem **vorangestellten Nebensatz** (*Ako stigneš ranije,*) **und** vor dem **Vokativ** (*, Marko.*) steht jeweils ein Komma!',
+        sr: 'Zarez je obavezan i posle zavisne rečenice u inverziji (Ako stigneš ranije,) i ispred vokativa (, Marko.).',
       },
     },
   ],

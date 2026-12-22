@@ -18,11 +18,36 @@ window.SrpskiLab = window.SrpskiLab || {};
     }
   }
 
+  function getLessonExercises(mod, lesson) {
+    if (!mod || !lesson || !Array.isArray(lesson.exerciseIds)) return [];
+    return lesson.exerciseIds
+      .map((id) => exerciseById[id])
+      .filter(Boolean);
+  }
+
+  function getLessonGroups(mod) {
+    const groups = [];
+    const byKey = {};
+    const lessons = (mod && mod.lessons) || [];
+    lessons.forEach((lesson, index) => {
+      const label = lesson.group || { de: 'Lektionen', sr: 'Lekcije' };
+      const key = label.de || label.sr || 'default';
+      if (!byKey[key]) {
+        byKey[key] = { key, label, items: [] };
+        groups.push(byKey[key]);
+      }
+      byKey[key].items.push({ lesson, index });
+    });
+    return groups;
+  }
+
   ns.registry = {
     modules,
     allExercises,
     exerciseById,
     moduleById,
+    getLessonExercises,
+    getLessonGroups,
     getDiagnosticExercises() {
       return (ns.diagnosticIds || [])
         .map((id) => exerciseById[id])

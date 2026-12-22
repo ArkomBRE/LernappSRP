@@ -1,4 +1,4 @@
-/* Module 4: Glagoli & vremena (Verben, Aspekt & Zeiten) */
+/* Module 4: Glagoli & vremena — Step-by-step micro-learning */
 window.SrpskiLab = window.SrpskiLab || {};
 window.SrpskiLab.modules = window.SrpskiLab.modules || [];
 
@@ -7,176 +7,146 @@ window.SrpskiLab.modules.push({
   glyph: 'В',
   title: { de: 'Glagoli & vremena', sr: 'Glagoli i vremena' },
   subtitle: {
-    de: 'Vid, Futur I/II, Kondicional, Enklitike & Aorist',
-    sr: 'Glagolski vid, futur I/II, potencijal, enklitike i aorist',
+    de: 'Futur I/II, Enklitiken, Vid & Aorist Schritt für Schritt',
+    sr: 'Futur I/II, enklitike, vid i aorist korak po korak',
   },
   description: {
-    de: 'Satzmelodie, Wortstellung (Enklitike), „pisaću“ vs. „doći ću“, Futur II im Nebensatz und gehobene Zeiten wie Aorist und Imperfekt.',
-    sr: 'Red reči (enklitike), „pisaću“ naspram „doći ću“, futur II u zavisnoj rečenici i stilski oblici poput aorista.',
+    de: 'Jede Zeitform und Wortstellungsregel in einer eigenen kleinen Einheit — mit sofortiger Anwendung und klarem Warum.',
+    sr: 'Svako glagolsko vreme i pravilo reda reči u svojoj kratkoj celini – uz odmah primenu i jasno objašnjenje.',
   },
   lessons: [
     {
-      id: 'vg-futur1',
-      title: { de: 'Futur I: zusammenschreiben vs. getrennt (-ti / -ći)', sr: 'Futur I: spojeno ili odvojeno (-ti / -ći)' },
-      readTime: '4 min',
+      id: 'vg-futur-ti',
+      group: { de: 'Teil 1 · Futur & Bedingungen', sr: 'Deo 1 · Futur i pogodbe' },
+      title: { de: 'Futur I: Verben auf -ti (pisaću)', sr: 'Futur I: glagoli na -ti (pisaću)' },
+      readTime: '1 min',
+      exerciseIds: ['vg-ex-8', 'vg-ex-11'],
       blocks: [
         {
           type: 'p',
           text: {
-            de: 'Die Schreibung des **[[Futur I]]** hängt ausschließlich davon ab, ob das Hilfsverb **[[ću, ćeš, će, ćemo, ćete, će]]** **vor** oder **nach** dem Infinitiv steht — und ob der Infinitiv auf **-ti** oder **-ći** endet!',
-            sr: 'Pisanje futura I zavisi isključivo od toga da li pomoćni glagol stoji ispred ili iza infinitiva i da li se infinitiv završava na -ti ili -ći.',
+            de: 'Steht das Hilfsverb **[[ću, ćeš, će, ćemo, ćete]]** **nach** einem Infinitiv auf **-ti**, fällt **-ti** weg und beides verschmilzt **zu einem Wort**: [[pisati → pisaću]], [[raditi → radićemo]], [[razmotriti → razmotrićemo]].',
+            sr: 'Kada pomoćni glagol stoji iza infinitiva na -ti, nastavak -ti se gubi i oblici se pišu spojeno: pisaću, radićemo, razmotrićemo.',
           },
         },
         {
-          type: 'table',
-          headers: [
-            { de: 'Infinitiv-Typ', sr: 'Tip infinitiva' },
-            { de: 'Infinitiv + ću (Inversion)', sr: 'Inverzija (infinitiv + ću)' },
-            { de: 'Pronomen + ću + Infinitiv', sr: 'Redosled sa zamenicom' },
-          ],
-          rows: [
-            [
-              '-ti (pisati, raditi, videti)',
-              'pisaću · radićemo · videćeš (ZUSAMMEN, -ti fällt weg!)',
-              'ja ću pisati · mi ćemo raditi · ti ćeš videti (GETRENNT)',
-            ],
-            [
-              '-ći (doći, moći, reći, ići)',
-              'doći ću · moći ćemo · reći će (GETRENNT, -ći bleibt!)',
-              'ja ću doći · mi ćemo moći · oni će reći (GETRENNT)',
-            ],
-          ],
+          type: 'p',
+          text: {
+            de: 'Steht ein Pronomen davor, bleibt alles **getrennt**: [[ja ću pisati]], [[mi ćemo raditi]].',
+            sr: 'Kada stoji zamenica ispred, piše se odvojeno: ja ću pisati, mi ćemo raditi.',
+          },
         },
+      ],
+    },
+    {
+      id: 'vg-futur-ci',
+      group: { de: 'Teil 1 · Futur & Bedingungen', sr: 'Deo 1 · Futur i pogodbe' },
+      title: { de: 'Futur I: Verben auf -ći (doći ću)', sr: 'Futur I: glagoli na -ći (doći ću)' },
+      readTime: '1 min',
+      exerciseIds: ['vg-ex-1', 'vg-ex-5'],
+      blocks: [
         {
           type: 'compare',
-          wrong: 'pisa ćemo / doću / rećemo (falsche Trennung / Verschmelzung)',
-          wrongNote: { de: 'Typische Schreibfehler (im Kroatischen wäre „pisat ću“ — im Serbischen zusammen!)', sr: 'Česte pravopisne greške u srpskom standardu!' },
-          right: 'pisaćemo / doći ću / reći ćemo / radiću',
-          rightNote: { de: 'Ekavica-Standard nach Matica srpska!', sr: 'Standard po Pravopisu srpskoga jezika!' },
-        },
-        {
-          type: 'callout',
-          variant: 'trap',
-          title: { de: 'Wichtig: „stiću“? Falsch! Immer „stići ću“!', sr: 'Nikada „stiću“ ili „doću“!' },
-          text: {
-            de: 'Auch wenn man beim schnellen Sprechen „doću“ oder „ićiću“ hört: Bei **allen** Verben auf **-ći** wird das Futur **immer getrennt** geschrieben: **[[doći ću, ići ću, naći ću, moći ću, reći ću, pomoći ću, stići ću]]**.',
-            sr: 'Iako se u brzom govoru čuje „doću“, u pisanju se kod svih glagola na -ći futur uvek piše odvojeno: doći ću, ići ću, stići ću, pomoći ću.',
-          },
+          wrong: 'doću / stiću / rećemo / ićiću',
+          wrongNote: { de: 'Aussprachefehler — im Standardserbischen falsch!', sr: 'Pogrešno spojeno!' },
+          right: 'doći ću / stići ću / reći ćemo / ići ću',
+          rightNote: { de: 'Bei -ći bleibt der Infinitiv IMMER getrennt!', sr: 'Kod glagola na -ći futur je UVEK odvojen!' },
         },
       ],
     },
     {
       id: 'vg-futur2',
-      title: { de: 'Futur II (budem radio): der klassische Nebensatz-Fehler', sr: 'Futur II (budem radio) u zavisnim rečenicama' },
-      readTime: '4 min',
+      group: { de: 'Teil 1 · Futur & Bedingungen', sr: 'Deo 1 · Futur i pogodbe' },
+      title: { de: 'Futur II im Nebensatz (budem radio)', sr: 'Futur II u zavisnim rečenicama' },
+      readTime: '2 min',
+      exerciseIds: ['vg-ex-2', 'vg-ex-12'],
       blocks: [
         {
-          type: 'p',
-          text: {
-            de: 'In Bedingungs- und Zeitsätzen mit **[[ako, kad(a), čim, dok, pre nego što]]** darf im Standardserbischen bei **unvollendeten ([[nesvršeni]]) Verben** kein *[[Futur I]]* stehen! Dort verwendet man **[[Futur II]]** (**[[budem, budeš, bude, budemo, budete, budu]] + Partizip auf -o/-la/-lo**) — oder einfach Präsens.',
-            sr: 'U pogodbenim i vremenskim rečenicama sa „ako, kad, čim, dok“ uz nesvršene glagole ne sme stajati futur I! Koristi se futur II (budem + radni glagolski pridev) ili prezent.',
-          },
-        },
-        {
           type: 'compare',
-          wrong: 'Ako ćeš imati vremena, javi mi. / Kad ćeš dolaziti, ponesi knjigu.',
-          wrongNote: { de: 'Lehnübersetzung aus dem Deutschen („Wenn du Zeit haben wirst“)!', sr: 'Pogrešan futur I u zavisnoj rečenici!' },
-          right: 'Ako budeš imao vremena, javi mi. / Kad budeš dolazio, ponesi knjigu.',
-          rightNote: { de: 'Perfektes Futur II (oder Präsens: Ako imaš vremena…)', sr: 'Ispravan futur II (ili prezent: Ako imaš vremena…)' },
-        },
-        {
-          type: 'ul',
-          items: [
-            {
-              de: 'Bei **vollendeten ([[svršeni]]) Verben** steht nach [[ako/kad/čim]] normalerweise das **Präsens**: [[Kad dođeš, javi mi.]] / [[Čim stignem, poslaću ti poruku.]]',
-              sr: 'Uz svršene glagole posle ako/kad/čim obično stoji prezent: Kad dođeš, javi mi. Čim stignem, poslaću poruku.',
-            },
-            {
-              de: 'Bei **unvollendeten ([[nesvršeni]]) Verben** ist **Futur II** stilistisch besonders sauber: [[Dok budeš učio, nemoj gledati telefon.]]',
-              sr: 'Uz nesvršene glagole futur II daje precizno i birano izražavanje: Dok budeš učio, isključi telefon.',
-            },
-          ],
+          wrong: 'Ako ćete imati vremena, javite mi.',
+          wrongNote: { de: 'Lehnübersetzung aus dem Deutschen („wenn Sie Zeit haben werden“)', sr: 'Pogrešan futur I posle „ako“!' },
+          right: 'Ako budete imali vremena, javite mi.',
+          rightNote: { de: 'Nach ako / kad / čim / dok steht Futur II (budem + Partizip)!', sr: 'Posle ako / kad / čim / dok ide futur II (budem + radni gl. pridev)!' },
         },
       ],
     },
     {
-      id: 'vg-enklitike',
-      title: { de: 'Enklitiken & Wackernagel-Wortstellung', sr: 'Enklitike i obavezan red reči' },
-      readTime: '5 min',
+      id: 'vg-enkl-1',
+      group: { de: 'Teil 2 · Wortstellung & Aspekt', sr: 'Deo 2 · Red reči i vid' },
+      title: { de: 'Enklitiken-Grundregel (2. Platz im Satz)', sr: 'Osnovno pravilo enklitika (2. mesto)' },
+      readTime: '2 min',
+      exerciseIds: ['vg-ex-4', 'vg-ex-9'],
       blocks: [
         {
           type: 'p',
           text: {
-            de: 'Die kurzen unbetonten Wörtchen (**[[enklitike]]**: [[sam/si/je/smo/ste/su]], [[ću/ćeš/će]], [[bih/bi/bismo/biste]], [[mi/ti/mu/joj/im]], [[me/te/ga/je/ih]], [[se]], [[li]]) dürfen **niemals am Satzanfang** stehen — sie klemmen sich fast immer an die **zweite Position** im Satz!',
-            sr: 'Nenaglašene reči (enklitike) nikada ne stoje na početku rečenice — zauzimaju drugo mesto u rečenici po čvrstom redosledu!',
+            de: 'Kurze unbetonte Wörtchen (**[[sam/si/je/smo, ću, bih, mi/ti/mu/joj, me/te/ga, se, li]]**) dürfen **nie ganz vorn** stehen — sie sitzen immer an **Position 2** im Satz.',
+            sr: 'Nenaglašene reči (sam/si/je, ću, bih, mi/ti/mu, me/ga, se, li) nikada ne stoje na prvom mestu – uvek zauzimaju drugo mesto u rečenici.',
           },
         },
         {
           type: 'callout',
           variant: 'rule',
-          title: { de: 'Die feste Reihenfolge bei mehreren Enklitiken', sr: 'Strog redosled kada ima više enklitika' },
+          title: { de: 'Merksatz für Perfekt & Reflexiv', sr: 'Redosled u perfektu' },
           text: {
-            de: '**1. [[li]]** → **2. Hilfsverb** ([[sam/si/smo/ću/bih]]) → **3. Dativ** ([[mi/ti/mu/joj]]) → **4. Akuzativ/Genitiv** ([[me/te/ga/je/ih]]) → **5. [[se]]** → **6. [[je]]** (3. Sg. „ist“!). Beispiel: [[Dao]] **[[mi ga je]]**! Aber Achtung: **[[je]] + [[je]] → [[ju je]]** ([[Video ju je!]] statt *Video je je!*).',
-            sr: '1. li → 2. pomoćni glagol (sam/ću/bih…) → 3. dativ (mi/ti/mu/joj) → 4. akuzativ/genitiv (me/te/ga/je) → 5. se → 6. „je“ (3. l. jd.). Primer: Dao mi ga je! Uz zamenicu „je“ koristi se „ju je“: Video ju je!',
+            de: '[[sam / si / smo / ste / su]] stehen **VOR** [[se]] und Pronomen ([[Ja sam se odlučio]]). **Nur [[je]] (3. Sg.)** steht **NACH** Dativ/Akuzativ ([[On mi je to rekao]]).',
+            sr: 'Oblici sam/si/smo/ste/su idu ISPRED „se“ (Ja sam se odlučio). Samo „je“ (3. l. jd.) ide POSLE zamenice (On mi je to rekao).',
           },
-        },
-        {
-          type: 'compare',
-          wrong: 'Video je je juče. / On je mi to rekao.',
-          wrongNote: { de: 'Doppeltes „je“ und falsche Dativ-Position!', sr: 'Pogrešan redosled enklitika i dva „je“!' },
-          right: 'Video ju je juče. / On mi je to rekao.',
-          rightNote: { de: 'Im Perfekt: Dativ VOR „je“; „ju je“ statt „je je“!', sr: 'U perfektu dativ ide ispred „je“; „ju je“ umesto „je je“!' },
         },
       ],
     },
     {
-      id: 'vg-aorist-vid',
-      title: { de: 'Glagolski vid, Aorist, Imperfekt & Partizipien', sr: 'Glagolski vid, aorist, imperfekat i prilozi' },
-      readTime: '5 min',
+      id: 'vg-enkl-2',
+      group: { de: 'Teil 2 · Wortstellung & Aspekt', sr: 'Deo 2 · Red reči i vid' },
+      title: { de: 'Doppel-Enklitiken („ju je“ statt „je je“)', sr: 'Spoj dve enklitike („ju je“ umesto „je je“)' },
+      readTime: '1 min',
+      exerciseIds: ['vg-ex-3', 'vg-ex-13'],
       blocks: [
         {
-          type: 'h3',
-          text: { de: '1. Glagolski vid (Aspekt)', sr: '1. Glagolski vid' },
+          type: 'compare',
+          wrong: 'Video je je juče. / Dao je mi ga.',
+          wrongNote: { de: 'Doppeltes „je“ und falsche Reihenfolge!', sr: 'Dva „je“ zaredom i pogrešan red!' },
+          right: 'Video ju je juče. / Dao mi ga je.',
+          rightNote: { de: 'Reihenfolge: Dativ → Akuzativ → je | „je + je“ wird zu „ju je“!', sr: 'Redosled: dativ → akuzativ → je | „je + je“ postaje „ju je“!' },
         },
-        {
-          type: 'p',
-          text: {
-            de: 'Fast jedes serbische Verb existiert als Paar: **[[nesvršeni]]** (unvollendet, Dauer/Wiederholung: [[pisati, kupovati, ulaziti]]) und **[[svršeni]]** (vollendet, Abschluss/einmalig: [[napisati, kupiti, ući]]). **Merke:** Ein **[[svršeni]]** Verb kann im Hauptsatz **keine echte Gegenwart** ausdrücken! Es dient für Zukunft/Bedingung ([[da napišem, kad dođem]]).',
-            sr: 'Gotovo svaki glagol ima vidski par: nesvršeni (radnja koja traje/ponavlja se) i svršeni (završena radnja). Svršeni glagoli u nezavisnoj rečenici ne označavaju pravu sadašnjost!',
-          },
-        },
-        {
-          type: 'h3',
-          text: { de: '2. Aorist (kurze, lebendige Vergangenheit)', sr: '2. Aorist' },
-        },
-        {
-          type: 'p',
-          text: {
-            de: 'Der **[[aorist]]** wird von **vollendeten Verben** gebildet und drückt eine gerade eben oder blitzschnell abgeschlossene Handlung aus: **[[rekoh, dođoh, videh, uzeh, stigosmo, pođoše]]**. Im Alltag liebt man ihn für lebendige Pointen ([[Ode autobus!]], [[Stigoh konačno!]], [[Rekoh ti!]]).',
-            sr: 'Aorist se gradi od svršenih glagola i označava radnju koja se upravo desila ili je brza i dinamična: rekoh, dođoh, videh, stigosmo, odoše.',
-          },
-        },
-        {
-          type: 'h3',
-          text: { de: '3. Glagolski prilozi (Partizipialadverbien für C2-Stil)', sr: '3. Glagolski prilozi (sadašnji i prošli)' },
-        },
+      ],
+    },
+    {
+      id: 'vg-vid',
+      group: { de: 'Teil 2 · Wortstellung & Aspekt', sr: 'Deo 2 · Red reči i vid' },
+      title: { de: 'Glagolski vid (svršeni vs. nesvršeni)', sr: 'Glagolski vid (svršeni i nesvršeni)' },
+      readTime: '2 min',
+      exerciseIds: ['vg-ex-14', 'vg-ex-15'],
+      blocks: [
         {
           type: 'ul',
           items: [
-            {
-              de: '**[[Glagolski prilog sadašnji]]** (gleichzeitig, von [[nesvršeni]] Verben: 3. Pl. Präsens + **-ći**): [[čitaju → čitajući]], [[rade → radeći]], [[govore → govoreći]] (*indem man liest / arbeitet / spricht*). **Subjektgleichheit ist Pflicht!**',
-              sr: 'Glagolski prilog sadašnji (3. l. mn. prezenta + -ći): čitajući, radeći, govoreći. Subjekat obe radnje mora biti isti!',
-            },
-            {
-              de: '**[[Glagolski prilog prošli]]** (vorzeitig, von [[svršeni]] Verben: Infinitivstamm + **-vši / -avši**): [[završiti → završivši]], [[reći → rekavši]], [[ući → ušavši]] (*nachdem er beendet/gesagt hatte*).',
-              sr: 'Glagolski prilog prošli (infinitivna osnova + -vši/-avši): završivši, rekavši, ušavši.',
-            },
+            { de: '**[[Nesvršeni]]** (Dauer, Wiederholung, Prozess): [[pisati, kupovati, ulaziti, čitati]] — **nur sie** bilden echte Gegenwart ([[Sada pišem izveštaj]]).', sr: 'Nesvršeni (trajanje, ponavljanje): pisati, kupovati, ulaziti – samo oni označavaju pravu sadašnjost.' },
+            { de: '**[[Svršeni]]** (einmaliger Abschluss): [[napisati, kupiti, ući, pročitati]] — in Hauptsätzen **keine** echte Gegenwart, sondern Zukunft/Bedingung ([[da napišem, kad dođem]]).', sr: 'Svršeni (završena radnja): napisati, kupiti, ući – u glavnoj rečenici ne označavaju sadašnjost, već budućnost/uslov.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'vg-aorist',
+      group: { de: 'Teil 3 · Gehobene Formen', sr: 'Deo 3 · Stilski i viši oblici' },
+      title: { de: 'Aorist & Glagolski prilozi (sadašnji & prošli)', sr: 'Aorist i glagolski prilozi' },
+      readTime: '2 min',
+      exerciseIds: ['vg-ex-6', 'vg-ex-7', 'vg-ex-10'],
+      blocks: [
+        {
+          type: 'ul',
+          items: [
+            { de: '**[[Aorist]]** (kurze, lebendige Vergangenheit von [[svršeni]] Verben): [[rekoh, dođoh, stigosmo, odoše]] ([[Ode voz!]]).', sr: 'Aorist (od svršenih glagola): rekoh, dođoh, stigosmo, odoše.' },
+            { de: '**[[Glagolski prilog sadašnji]]** (gleichzeitig, von [[nesvršeni]]): [[čitaju → čitajući]], [[rade → radeći]] (*während man liest*).', sr: 'Glagolski prilog sadašnji (nesvršeni): čitajući, radeći.' },
+            { de: '**[[Glagolski prilog prošli]]** (vorzeitig, von [[svršeni]]): [[potpisati → potpisavši]], [[reći → rekavši]] (*nachdem man unterschrieben hatte*).', sr: 'Glagolski prilog prošli (svršeni): potpisavši, rekavši.' },
           ],
         },
       ],
     },
   ],
   exercises: [
+    // --- Existing IDs preserved (vg-ex-1 .. vg-ex-10) ---
     {
       id: 'vg-ex-1',
       type: 'mc',
@@ -218,7 +188,7 @@ window.SrpskiLab.modules.push({
       answerIndex: 1,
       explanation: {
         de: 'Nach [[ako]] (und [[kad, čim, dok]]) steht bei unvollendeten Verben **[[Futur II]]** (**[[Ako budete imali]]**) — niemals *Ako ćete imati*!',
-        sr: 'U pogodbenoj rečenici posle „ako“ koristi se futur II (Ako budete imali), a ne futur I („ako ćete imati“).',
+        sr: 'U pogodbenoj rečenici posle „ako“ koristi se futur II (Ako budete imali), a ne futur I.',
       },
     },
     {
@@ -231,16 +201,11 @@ window.SrpskiLab.modules.push({
         sr: 'Izaberi pravilan redosled enklitika:',
       },
       sentence: '_____ juče ispred pozorišta.',
-      options: [
-        'Video je je',
-        'Video ju je',
-        'Video je ju',
-        'Ju je video',
-      ],
+      options: ['Video je je', 'Video ju je', 'Video je ju', 'Ju je video'],
       answerIndex: 1,
       explanation: {
         de: 'Um die Dopplung *[[je je]]* zu vermeiden, ersetzt man das weibliche Akkusativpronomen **[[je]]** durch **[[ju]]** → **[[Video ju je]]**!',
-        sr: 'Da bi se izbegla dva uzastopna „je“, umesto zamenice „je“ koristi se „ju“: Video ju je.',
+        sr: 'Da bi se izbegla dva uzastopna „je“, koristi se „ju“: Video ju je.',
       },
     },
     {
@@ -261,8 +226,8 @@ window.SrpskiLab.modules.push({
       ],
       answerIndex: 1,
       explanation: {
-        de: 'Bei **[[je]]** (3. Sg. von [[biti]]) gilt die Ausnahme: Pronomen-Enklitiken stehen **vor** [[je]]! Deshalb: **[[On mi je to već objasnio.]]**',
-        sr: 'Enklitika „je“ (3. l. jd. pomoćnog glagola biti) uvek ide POSLE zamenice u dativu: On mi je to već objasnio.',
+        de: 'Bei **[[je]]** (3. Sg. von [[biti]]) stehen Pronomen-Enklitiken **vor** [[je]]! Deshalb: **[[On mi je to već objasnio.]]**',
+        sr: 'Enklitika „je“ uvek ide POSLE zamenice u dativu: On mi je to već objasnio.',
       },
     },
     {
@@ -295,7 +260,7 @@ window.SrpskiLab.modules.push({
       options: ['Perfekt', 'Imperfekt', 'Aorist', 'Pluskvamperfekt'],
       answerIndex: 2,
       explanation: {
-        de: '**[[Stigosmo]]** (wir kamen gerade an) und **[[rekoh]]** (ich sagte) sind Formen des **[[Aorist]]** (von vollendeten Verben gebildet).',
+        de: '**[[Stigosmo]]** (wir kamen gerade an) und **[[rekoh]]** (ich sagte) sind Formen des **[[Aorist]]**.',
         sr: '„Stigosmo“ i „rekoh“ su oblici aorista (prošlog svršenog vremena).',
       },
     },
@@ -313,7 +278,7 @@ window.SrpskiLab.modules.push({
       answerIndex: 0,
       explanation: {
         de: 'Das **[[glagolski prilog sadašnji]]** (gleichzeitige Handlung) wird nur von **[[nesvršeni]]** Verben gebildet: 3. Pl. [[čitaju]] + [[-ći]] → **[[Čitajući]]**!',
-        sr: 'Glagolski prilog sadašnji gradi se isključivo od nesvršenih glagola: čitaju + -ći → Čitajući.',
+        sr: 'Glagolski prilog sadašnji gradi se isključivo od nesvršenih glagola: Čitajući.',
       },
     },
     {
@@ -346,25 +311,111 @@ window.SrpskiLab.modules.push({
       options: ['se sam', 'sam se', 'jesam se', 'se jesam'],
       answerIndex: 1,
       explanation: {
-        de: 'Die Hilfsverb-Enklitika (**[[sam, si, smo, ste, su]]**) steht **immer vor [[se]]**: **[[sam se]]**! (Nur [[je]] in der 3. Sg. steht *nach* [[se]]: [[odlučio se je]] → meist [[odlučio se]] ohne [[je]]!)',
-        sr: 'Pomoćni glagol (sam, si, smo, ste, su) uvek ide ispred „se“: sam se. Kod 3. l. jd. „je“ se u povratnim glagolima najčešće izostavlja: odlučio se.',
+        de: 'Die Hilfsverb-Enklitika (**[[sam, si, smo, ste, su]]**) steht **immer vor [[se]]**: **[[sam se]]**!',
+        sr: 'Pomoćni glagol (sam, si, smo, ste, su) uvek ide ispred „se“: sam se.',
       },
     },
     {
       id: 'vg-ex-10',
-      type: 'mc',
+      type: 'input',
       level: 'C1',
       topic: 'Glagolski prilog prošli',
       prompt: {
         de: 'Wie lautet das korrekte Partizip für „nachdem sie den Vertrag unterschrieben hatte“?',
-        sr: 'Izaberi pravilan glagolski prilog prošli:',
+        sr: 'Upiši pravilan glagolski prilog prošli od „potpisati“:',
       },
       sentence: '_____ ugovor, direktorka se vratila u kancelariju.',
-      options: ['Potpisujući', 'Potpisavši', 'Potpisajuć', 'Potpisala'],
-      answerIndex: 1,
+      answers: ['potpisavši'],
+      displayAnswer: 'potpisavši',
       explanation: {
         de: 'Für eine **vorzeitig abgeschlossene** Handlung nutzt man das **[[glagolski prilog prošli]]** vom vollendeten Verb [[potpisati]] → **[[Potpisavši]]**.',
-        sr: 'Za radnju završenu pre radnje glavnog glagola koristi se glagolski prilog prošli: Potpisavši.',
+        sr: 'Za radnju završenu pre glavne radnje koristi se glagolski prilog prošli: Potpisavši.',
+      },
+    },
+    // --- New step-specific micro-exercises (vg-ex-11 .. vg-ex-15) ---
+    {
+      id: 'vg-ex-11',
+      type: 'input',
+      level: 'C1',
+      topic: 'Futur I (-ti)',
+      prompt: {
+        de: 'Schreibe das Futur I von „pisati“ in der 1. Person Singular (Inversion):',
+        sr: 'Napiši futur I glagola „pisati“ u 1. licu jednine (inverzija):',
+      },
+      sentence: '_____ ti čim stignem u Beograd.',
+      answers: ['pisaću'],
+      displayAnswer: 'pisaću',
+      explanation: {
+        de: '[[pisati]] endet auf **-ti** → [[-ti]] fällt weg und [[ću]] wird direkt angehängt: **[[pisaću]]**!',
+        sr: 'Glagol „pisati“ završava se na -ti → spaja se u „pisaću“.',
+      },
+    },
+    {
+      id: 'vg-ex-12',
+      type: 'mc',
+      level: 'C1',
+      topic: 'Futur II mit „dok“',
+      prompt: {
+        de: 'Wähle die standardsprachliche Form nach „dok“:',
+        sr: 'Izaberi pravilan oblik posle „dok“:',
+      },
+      sentence: 'Dok _____ u Beču, svrati do mene.',
+      options: ['ćeš biti', 'budeš bio', 'bi bio', 'si bio'],
+      answerIndex: 1,
+      explanation: {
+        de: 'Nach [[dok / kad / ako]] bei zukünftiger Dauer steht im Standardserbischen **[[Futur II]]**: **[[Dok budeš bio u Beču]]**!',
+        sr: 'Posle „dok“ za buduću radnju koristi se futur II: Dok budeš bio u Beču.',
+      },
+    },
+    {
+      id: 'vg-ex-13',
+      type: 'mc',
+      level: 'C2',
+      topic: 'Doppel-Enklitiken (Dativ + Akuzativ + je)',
+      prompt: {
+        de: 'Wie lautet die einzig korrekte Reihenfolge („Er hat es mir gegeben“)?',
+        sr: 'Koji je jedini pravilan redosled enklitika?',
+      },
+      sentence: '_____ još juče.',
+      options: ['Dao je mi ga', 'Dao mi ga je', 'Dao ga mi je', 'Mi ga je dao'],
+      answerIndex: 1,
+      explanation: {
+        de: 'Die feste Reihenfolge lautet **Dativ → Akuzativ → [[je]]**: **[[Dao mi ga je]]**! (Und Enklitiken stehen niemals am Satzanfang.)',
+        sr: 'Redosled enklitika glasi: dativ → akuzativ → je: Dao mi ga je!',
+      },
+    },
+    {
+      id: 'vg-ex-14',
+      type: 'mc',
+      level: 'C1',
+      topic: 'Glagolski vid (Aspekt erkennen)',
+      prompt: {
+        de: 'Welches Verb passt für eine Handlung, die **gerade jetzt andauert**?',
+        sr: 'Koji glagol odgovara radnji koja **upravo traje**?',
+      },
+      sentence: 'Ne smetaj mi, upravo _____ važan mejl.',
+      options: ['napišem', 'pišem', 'budem napisao', 'napisah'],
+      answerIndex: 1,
+      explanation: {
+        de: 'Echte Gegenwart („gerade jetzt“) können **nur unvollendete ([[nesvršeni]]) Verben** ausdrücken: **[[pišem]]** (nicht *napišem*!).',
+        sr: 'Pravu sadašnjost izražavaju samo nesvršeni glagoli: pišem.',
+      },
+    },
+    {
+      id: 'vg-ex-15',
+      type: 'mc',
+      level: 'C1',
+      topic: 'Glagolski vid (Vollendung nach „kad“)',
+      prompt: {
+        de: 'Welches Verb drückt die **einmalige abgeschlossene Handlung** aus?',
+        sr: 'Koji glagol izražava **završenu radnju** posle „kad“?',
+      },
+      sentence: 'Kad _____ ovaj projekat, idemo na odmor.',
+      options: ['završavam', 'završim', 'završavajući', 'završavao'],
+      answerIndex: 1,
+      explanation: {
+        de: 'Hier geht es um den **Abschluss** des Projekts, deshalb steht das **vollendete ([[svršeni]]) Verb** im Präsens: **[[Kad završim]]**.',
+        sr: 'Pošto se misli na okončanje radnje, koristi se svršeni glagol: Kad završim.',
       },
     },
   ],
